@@ -1,10 +1,22 @@
 <?php
-session_start(); // Start the session
+/**
+ * =====================================================
+ * LOGOUT - Shared by Admin, Customer, Driver
+ * =====================================================
+ */
 
-// Destroy the session to log the user out
+session_start();
+
+// Clear all session variables
+$_SESSION = [];
+
+// Destroy the session
 session_destroy();
 
-// Redirect to the home page
+// Clear remember me cookie
+setcookie('remember_token', '', time() - 3600, '/');
+
+// Redirect to index  page
 header("Location: index.php");
-exit(); // Ensure no further code is executed after the redirect
+exit();
 ?>
